@@ -1,18 +1,18 @@
 ---
 title: About
-description: About Shweta, a developer, support engineer and WordPress pro who cares about craft, speed and clear communication.
+description: About Shweta, a WordPress developer and support engineer with 9 years of experience. Organized, creative and always learning.
 eyebrow: About
 heading: Hi, I'm Shweta.
-lede: I'm a developer who started in support. That's why I build sites to be fast and easy to maintain, and the people who use them don't need to call me.
+lede: Nine years of building, fixing and caring for websites. I'm organized by nature, curious by habit, and still excited every time something new ships.
 sections:
   experience: Experience
   tools: Daily tools
   playing: Currently playing with
 tools:
   - WordPress & Gutenberg
-  - Astro
+  - WooCommerce
   - PHP & WP-CLI
-  - TypeScript
+  - Astro
   - Modern CSS
   - Git & CI
 playingWith:
@@ -23,10 +23,14 @@ playingWith:
   - Edge caching
 ---
 
-I like the whole lifecycle of a website: the build, the launch, and the slow, careful work that keeps it fast years later.
+I've spent the last **nine years** inside WordPress: building sites from a blank page, designing them, debugging them at odd hours, and helping the people behind them feel calm about their corner of the web.
 
-My background is in **technical support**. I spent years on the other side of the ticket queue, learning how sites actually break in the wild. Now I bring that view to every build: sensible defaults, clear documentation, and nothing clever that someone has to untangle at 2 a.m.
+I'm an **organized** person at heart. I like clear plans, tidy code and the kind of documentation you're glad to find six months later. Give me a messy project and I'll come back with a checklist, a timeline and a first fix before lunch.
 
-As a **WordPress pro** I write custom blocks and themes, tune WooCommerce stores, and rescue sites that have grown slow and fragile. As a **developer** I'm drawn to fast, static-first tools like Astro, and I'm usually trying out something new from the web platform.
+I'm also a **fast learner** and an unapologetic **enthusiast**. New framework, new browser API, new way of doing an old thing: I want to try it, break it and work out where it really helps. That curiosity keeps my work current and my clients ahead.
 
-Outside of client work you'll find me reading release notes for fun, rebuilding my own site (again), and explaining caching with too many metaphors.
+The **creative** side shows up in the details: a layout that breathes, an interaction that makes someone smile, a solution that's simpler than anyone expected.
+
+Over the years I've grown into the **people side** of the work too. I run client meetings, turn vague requests into clear scopes, answer questions in plain language, and help teams work well together. I enjoy building teams almost as much as I enjoy building websites.
+
+What I care about most is simple: work that's done well, delivered when promised, and still holding up long after launch.

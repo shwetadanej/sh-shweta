@@ -1,5 +1,26 @@
 [
-  { "id": "now", "order": 1, "period": "2024 — Now", "title": "Developer & Support Engineer", "org": "Agency work", "note": "Building and looking after WordPress and Astro sites for clients around the world." },
-  { "id": "wp", "order": 2, "period": "2021 — 2024", "title": "WordPress Developer", "org": "Freelance", "note": "Custom themes, Gutenberg blocks and WooCommerce performance work." },
-  { "id": "start", "order": 3, "period": "2019 — 2021", "title": "Technical Support", "org": "Hosting support team", "note": "Thousands of tickets in, I learned how sites really break and how to explain the fix." }
+  {
+    "id": "lead",
+    "order": 1,
+    "period": "2023 — Now",
+    "title": "Senior WordPress Developer & Support Lead",
+    "org": "Agency & client work",
+    "note": "Leading builds from first client meeting to launch, guiding a small team, and keeping a busy portfolio of sites fast, secure and well looked after."
+  },
+  {
+    "id": "dev",
+    "order": 2,
+    "period": "2020 — 2023",
+    "title": "WordPress Developer & Designer",
+    "org": "Agency & freelance",
+    "note": "Designed and built custom themes, Gutenberg blocks and WooCommerce stores, and became the go-to person for tricky debugging."
+  },
+  {
+    "id": "start",
+    "order": 3,
+    "period": "2017 — 2020",
+    "title": "Web Developer & Support Engineer",
+    "org": "Client support",
+    "note": "Answered client queries, fixed what was broken and learned how real websites fail. That's where the habit of building things properly began."
+  }
 ]

@@ -3,30 +3,30 @@
     "id": "main",
     "name": "Shweta",
     "title": "Shweta — Developer, Support Engineer & WP Pro",
-    "description": "Developer building fast, content-driven websites. Support engineer, WordPress pro, and happiest when playing with the latest tech.",
+    "description": "WordPress developer and support engineer with 9 years of experience building fast, content-driven websites. Organized, creative, and always learning.",
     "roles": [
       "Developer",
       "Support Engineer",
       "WP Pro"
     ],
-    "email": "hello@example.com",
+    "email": "shwetadanej@gmail.com",
     "location": "Working remotely, worldwide",
     "availability": {
       "open": true,
-      "label": "Booking new projects"
+      "label": "Book your new project!"
     },
     "socials": [
       {
         "label": "GitHub",
-        "url": "https://github.com/your-handle"
+        "url": "https://github.com/shwetadanej"
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/your-handle"
+        "url": "https://in.linkedin.com/in/shwetadanej"
       },
       {
         "label": "WordPress.org",
-        "url": "https://profiles.wordpress.org/your-handle"
+        "url": "https://profiles.wordpress.org/danejshweta/"
       }
     ],
     "footerNote": "Built with Astro. Shipped with almost no JavaScript.",

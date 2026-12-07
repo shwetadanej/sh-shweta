@@ -2,7 +2,7 @@
 title: Home
 description: Shweta is a developer, support engineer and WordPress pro building fast, content-driven websites.
 eyebrow: Portfolio — 2026
-lede: I build fast, content-driven websites and look after them once they're live. I like to play with the latest tech so you don't have to.
+lede: Nine years in WordPress. I build fast, content-driven websites, look after them long after launch, and love playing with the latest tech so you don't have to.
 cta:
   label: Start a project
   href: /contact
