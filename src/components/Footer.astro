@@ -1,0 +1,64 @@
+---
+import { getSite } from '../lib/content';
+const site = await getSite();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p class="mono">© {year} {site.name}</p>
+    {site.footerNote && <p class="mono muted note">{site.footerNote}</p>}
+    <ul role="list" class="socials">
+      {
+        site.socials.map((s) => (
+          <li>
+            <a class="mono" href={s.url} rel="me noopener">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="mono top" href="#main">{site.ui.backToTop} <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-2xl);
+    border-top: var(--border-strong);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-l);
+  }
+
+  .note {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+    margin-left: auto;
+  }
+
+  .top {
+    text-decoration: none;
+  }
+
+  @media (max-width: 40rem) {
+    .socials {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

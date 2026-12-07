@@ -1,0 +1,60 @@
+---
+/**
+ * Signature detail: a headline whose letters respond to the cursor.
+ * Each glyph's Fraunces variable axes (weight, softness, "wonk") and colour
+ * follow the pointer's distance. Screen readers get the plain text; motion
+ * is skipped entirely for prefers-reduced-motion.
+ */
+interface Props {
+  text: string;
+  /** Append a signal-coloured full stop. */
+  dot?: boolean;
+  as?: 'h1' | 'p';
+}
+
+const { text, dot = true, as: Tag = 'h1' } = Astro.props;
+const glyphs = [...text];
+const chars = glyphs.length + (dot ? 1 : 0);
+---
+
+<Tag class="living" data-living style={`--chars: ${chars}`}>
+  <span class="sr-only">{text}</span>
+  <span class="glyphs" aria-hidden="true">
+    {glyphs.map((g) => <span class="g">{g}</span>)}
+    {dot && <span class="g dot">.</span>}
+  </span>
+</Tag>
+
+<script>
+  import { initLivingHeadlines } from '../scripts/living-headline';
+  initLivingHeadlines();
+</script>
+
+<style>
+  .living {
+    /* Fit the word on one line even at maximum weight. */
+    font-size: min(var(--step-hero), calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.6)));
+    line-height: 0.82;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    font-weight: 360;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+  }
+
+  .glyphs {
+    display: inline-block;
+  }
+
+  .g {
+    display: inline-block;
+    will-change: font-variation-settings;
+    /* JS writes --w/--s/--k/--t per glyph; these are the resting values. */
+    font-variation-settings: 'opsz' 144, 'wght' var(--w, 360), 'SOFT' var(--s, 0), 'WONK' var(--k, 0);
+    color: color-mix(in oklab, var(--signal) calc(var(--t, 0) * 100%), var(--ink));
+    transform: translateY(calc(var(--t, 0) * -0.035em)) rotate(calc(var(--t, 0) * -2deg));
+  }
+
+  .g.dot {
+    color: var(--signal);
+  }
+</style>

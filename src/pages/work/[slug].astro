@@ -1,0 +1,215 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, getSite } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[i - 1] ?? null,
+      next: projects[i + 1] ?? null,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const { ui } = await getSite();
+---
+
+<BaseLayout title={data.title} description={data.summary} type="article">
+  <article>
+    <header class="wrap head">
+      <a class="mono back" href="/work">← {ui.allWork}</a>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+
+      <dl class="spec">
+        <div>
+          <dt class="mono muted">{ui.client}</dt>
+          <dd>{data.client}</dd>
+        </div>
+        <div>
+          <dt class="mono muted">{ui.year}</dt>
+          <dd>{data.year}</dd>
+        </div>
+        <div>
+          <dt class="mono muted">{ui.role}</dt>
+          <dd>{data.role}</dd>
+        </div>
+        {
+          data.stack.length > 0 && (
+            <div>
+              <dt class="mono muted">{ui.stack}</dt>
+              <dd>{data.stack.join(', ')}</dd>
+            </div>
+          )
+        }
+      </dl>
+
+      {
+        (data.url || data.repo) && (
+          <p class="links">
+            {data.url && (
+              <a class="button" href={data.url} rel="noopener">
+                {ui.visit} <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
+            {data.repo && (
+              <a class="button button--ghost" href={data.repo} rel="noopener">
+                {ui.source} <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      data.outcome && (
+        <aside class="wrap outcome" aria-label={ui.outcome}>
+          <p>{data.outcome}</p>
+        </aside>
+      )
+    }
+
+    {
+      data.cover && (
+        <figure class="wrap cover">
+          <Image src={data.cover} alt={data.coverAlt ?? ''} widths={[640, 1024, 1600]} sizes="(min-width: 88rem) 88rem, 100vw" loading="eager" />
+        </figure>
+      )
+    }
+
+    <div class="wrap body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <nav class="wrap" aria-label={ui.allWork}>
+    <div class="pager">
+    {
+      prev ? (
+        <a href={`/work/${prev.id}/`} rel="prev">
+          <span class="mono muted">← {ui.previous}</span>
+          <span class="t">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a href={`/work/${next.id}/`} rel="next" class="next">
+          <span class="mono muted">{ui.next} →</span>
+          <span class="t">{next.data.title}</span>
+        </a>
+      )
+    }
+    </div>
+  </nav>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--space-m);
+    padding-top: var(--space-l);
+  }
+
+  .back {
+    text-decoration: none;
+    justify-self: start;
+  }
+
+  h1 {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+    border-block: var(--border-strong);
+  }
+
+  dt {
+    font-size: var(--step--2);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .outcome p {
+    padding-block: var(--space-l);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--signal);
+    max-width: 22ch;
+  }
+
+  .cover img {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .body {
+    padding-top: var(--space-l);
+  }
+
+  .body .prose {
+    margin-left: clamp(0rem, 20vw - 4rem, 16rem);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-m);
+    border-top: var(--border-strong);
+  }
+
+  .pager a {
+    display: grid;
+    gap: var(--space-3xs);
+    text-decoration: none;
+  }
+
+  .pager .next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .pager .t {
+    font-size: var(--step-2);
+    line-height: 1.1;
+    transition: font-weight var(--dur) var(--ease-out);
+  }
+
+  .pager a:hover .t {
+    font-weight: 750;
+  }
+</style>

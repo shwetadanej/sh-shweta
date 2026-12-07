@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LivingHeadline from '../components/LivingHeadline.astro';
+import { getSite } from '../lib/content';
+
+const { ui } = await getSite();
+---
+
+<BaseLayout title="404" description={ui.notFoundBody}>
+  <section class="wrap lost">
+    <LivingHeadline text="404" />
+    <h2>{ui.notFoundTitle}</h2>
+    <p class="lede">{ui.notFoundBody}</p>
+    <a class="button" href="/">{ui.notFoundCta} <span class="arrow" aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-m);
+    padding-top: var(--space-xl);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+</style>

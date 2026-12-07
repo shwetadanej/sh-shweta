@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Availability from '../components/Availability.astro';
+import { getPage, getSite } from '../lib/content';
+
+const { data: page } = await getPage('contact');
+const site = await getSite();
+const s = page.sections;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <PageHeader eyebrow={page.eyebrow} heading={page.heading ?? page.title} lede={page.lede}>
+    <Availability {...site.availability} />
+  </PageHeader>
+
+  <section class="wrap mail" aria-labelledby="mail-label">
+    <p id="mail-label" class="mono muted">{s.emailLabel}</p>
+    <a class="address" href={`mailto:${site.email}`}>{site.email}</a>
+    <button class="button button--ghost copy" type="button" hidden data-email={site.email} data-copied={s.copied}>
+      <span class="label">{s.copy}</span>
+    </button>
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+  </section>
+
+  <div class="wrap grid">
+    <section aria-labelledby="else-title">
+      <div class="section-head">
+        <span class="mono index" aria-hidden="true">01</span>
+        <h2 id="else-title">{s.elsewhere}</h2>
+      </div>
+      <ul class="socials" role="list">
+        {
+          site.socials.map((link) => (
+            <li>
+              <a href={link.url} rel="me noopener">
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      s.expect && (
+        <section aria-labelledby="expect-title">
+          <div class="section-head">
+            <span class="mono index" aria-hidden="true">02</span>
+            <h2 id="expect-title">{s.expect}</h2>
+          </div>
+          <p>{s.expectBody}</p>
+          {site.location && <p class="mono muted loc">{site.location}</p>}
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  // Progressive enhancement: the copy button only appears when the Clipboard API exists.
+  const btn = document.querySelector<HTMLButtonElement>('.copy');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (btn && navigator.clipboard) {
+    btn.hidden = false;
+    const label = btn.querySelector('.label')!;
+    const original = label.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email ?? '');
+        label.textContent = btn.dataset.copied ?? '';
+        if (status) status.textContent = btn.dataset.copied ?? '';
+        setTimeout(() => {
+          label.textContent = original;
+          if (status) status.textContent = '';
+        }, 2000);
+      } catch {
+        /* clipboard blocked: the mailto link still works */
+      }
+    });
+  }
+</script>
+
+<style>
+  .mail {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    padding-block: var(--space-l) var(--space-xl);
+  }
+
+  .address {
+    font-size: clamp(2rem, 0.8rem + 6.4vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-style: italic;
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.12em;
+    overflow-wrap: anywhere;
+    transition:
+      font-weight var(--dur-slow) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .address:hover {
+    font-weight: 800;
+    color: var(--signal);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-xl);
+  }
+
+  .socials {
+    padding: 0;
+    list-style: none;
+  }
+
+  .socials li {
+    border-bottom: var(--border);
+  }
+
+  .socials a {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--space-s);
+    font-size: var(--step-2);
+    text-decoration: none;
+    transition:
+      padding var(--dur) var(--ease-spring),
+      color var(--dur-fast);
+  }
+
+  .socials a:hover {
+    padding-left: var(--space-s);
+    color: var(--signal);
+  }
+
+  .loc {
+    margin-top: var(--space-s);
+  }
+</style>

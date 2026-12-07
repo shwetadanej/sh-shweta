@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LivingHeadline from '../components/LivingHeadline.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Services from '../components/Services.astro';
+import Availability from '../components/Availability.astro';
+import { getPage, getProjects, getSite } from '../lib/content';
+
+const site = await getSite();
+const { data: page } = await getPage('home');
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const s = page.sections;
+---
+
+<BaseLayout description={page.description}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-top">
+      {page.eyebrow && <p class="mono muted">{page.eyebrow}</p>}
+      <Availability {...site.availability} />
+    </div>
+
+    <div id="hero-title">
+      <LivingHeadline text={site.name} />
+    </div>
+
+    <p class="roles mono">
+      {
+        site.roles.map((role, i) => (
+          <span class="role">
+            {i > 0 && (
+              <span class="slash" aria-hidden="true">
+                /{' '}
+              </span>
+            )}
+            {role}
+          </span>
+        ))
+      }
+    </p>
+
+    <div class="hero-foot">
+      {page.lede && <p class="lede">{page.lede}</p>}
+      {
+        page.cta && (
+          <a class="button" href={page.cta.href}>
+            {page.cta.label} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="work-title">
+    <div class="section-head">
+      <span class="mono index" aria-hidden="true">01</span>
+      <h2 id="work-title">{s.work}</h2>
+      {s.workLink && <a class="mono" href="/work">{s.workLink} →</a>}
+    </div>
+    <ProjectList projects={featured} />
+  </section>
+
+  <section class="wrap block" aria-labelledby="services-title">
+    <div class="section-head">
+      <span class="mono index" aria-hidden="true">02</span>
+      <h2 id="services-title">{s.services}</h2>
+    </div>
+    <Services />
+  </section>
+
+  {
+    s.closing && (
+      <section class="wrap block closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">{s.closing}</h2>
+        <a class="email" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-m);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.8em;
+    font-size: var(--step-0);
+    padding-block: var(--space-s);
+    border-block: var(--border-strong);
+  }
+
+  .role {
+    white-space: nowrap;
+  }
+
+  .slash {
+    color: var(--signal);
+  }
+
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-l);
+    padding-top: var(--space-s);
+  }
+
+  .block {
+    padding-top: var(--space-2xl);
+  }
+
+  .closing {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+
+  .closing h2 {
+    font-size: var(--step-4);
+    line-height: 1.02;
+    max-width: 18ch;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  .email {
+    font-size: var(--step-3);
+    font-style: italic;
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .email:hover {
+    color: var(--signal);
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  lede?: string;
+}
+const { eyebrow, heading, lede } = Astro.props;
+---
+
+<header class="page-header wrap">
+  {eyebrow && <p class="mono signal">{eyebrow}</p>}
+  <h1>{heading}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-header {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-m);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-l);
+  }
+
+  h1 {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    max-width: 14ch;
+  }
+
+  .lede {
+    max-width: 44ch;
+  }
+</style>

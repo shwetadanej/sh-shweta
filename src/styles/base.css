@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Base: reset, typography, links, utilities
+   ========================================================================== */
+
+/* Cross-document view transitions: a smooth fade between pages with zero JS. */
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  scroll-padding-top: var(--space-xl);
+  hanging-punctuation: first last;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+/* --- Links ---------------------------------------------------------------- */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.2em;
+  transition:
+    text-decoration-thickness var(--dur-fast) var(--ease-out),
+    text-underline-offset var(--dur-fast) var(--ease-out);
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+
+/* --- Focus: high-contrast, always visible for keyboard users -------------- */
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* --- Prose (Markdown bodies) ---------------------------------------------- */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+  font-size: var(--step-2);
+}
+
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: var(--step-1);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--signal);
+}
+
+.prose strong {
+  font-weight: 650;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--wash);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--signal);
+  padding-left: var(--space-s);
+  font-style: italic;
+}
+
+/* --- Utilities ------------------------------------------------------------ */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  font-variation-settings: normal;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.signal {
+  color: var(--signal);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 38ch;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+}
+
+/* Pill button / link */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.4em;
+  border: var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.button:hover {
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--signal);
+  transform: translate(-3px, -3px) rotate(-1.5deg);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button .arrow {
+  display: inline-block;
+  color: var(--signal);
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.button:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Section heading row: "01 / Work ———— link" */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  padding-bottom: var(--space-s);
+  border-bottom: var(--border-strong);
+  margin-bottom: var(--space-l);
+}
+
+.section-head h2 {
+  font-size: var(--step-3);
+  line-height: 1;
+}
+
+.section-head .index {
+  color: var(--signal);
+}
+
+.section-head > :last-child:not(h2) {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}

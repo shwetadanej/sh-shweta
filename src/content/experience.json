@@ -1,0 +1,5 @@
+[
+  { "id": "now", "order": 1, "period": "2024 — Now", "title": "Developer & Support Engineer", "org": "Agency work", "note": "Building and looking after WordPress and Astro sites for clients around the world." },
+  { "id": "wp", "order": 2, "period": "2021 — 2024", "title": "WordPress Developer", "org": "Freelance", "note": "Custom themes, Gutenberg blocks and WooCommerce performance work." },
+  { "id": "start", "order": 3, "period": "2019 — 2021", "title": "Technical Support", "org": "Hosting support team", "note": "Thousands of tickets in, I learned how sites really break and how to explain the fix." }
+]

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design tokens
+   Palette: exactly three colours (ink, paper, signal). Everything else is
+   ink mixed with paper, so the palette stays at three.
+   ========================================================================== */
+
+:root {
+  /* --- Colour (light) ---------------------------------------------------- */
+  --ink: #16130f;
+  --paper: #f3ede2;
+  /* Signal passes WCAG AA (≥4.5:1) on paper and on the hover wash. */
+  --signal: #bf2f08;
+
+  --ink-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
+  --rule: color-mix(in oklab, var(--ink) 22%, var(--paper));
+  --wash: color-mix(in oklab, var(--ink) 5%, var(--paper));
+  --selection: color-mix(in oklab, var(--signal) 28%, var(--paper));
+
+  color-scheme: light;
+
+  /* --- Type -------------------------------------------------------------- */
+  /* Font families come from Astro's Fonts API (--font-fraunces / --font-jetbrains). */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid scale, from 360px to 1440px viewports */
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.81rem + 0.15vw, 0.94rem);
+  --step-0: clamp(1.06rem, 1rem + 0.28vw, 1.25rem);
+  --step-1: clamp(1.3rem, 1.2rem + 0.5vw, 1.65rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.3rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4vw, 5.2rem);
+  --step-5: clamp(3.4rem, 1.6rem + 9vw, 9.5rem);
+  --step-hero: clamp(5rem, 1rem + 24vw, 24rem);
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-mono: 0.06em;
+
+  /* --- Space ------------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --space-2xl: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --page-max: 88rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3.5rem);
+  --measure: 62ch;
+
+  /* --- Shape & motion ---------------------------------------------------- */
+  --radius: 999px;
+  --border: 1px solid var(--rule);
+  --border-strong: 2px solid var(--ink);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 640ms;
+}
+
+/* --- Dark: swap ink and paper, brighten signal ------------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ink: #f3ede2;
+    --paper: #16130f;
+    --signal: #ff5a2e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --ink: #f3ede2;
+  --paper: #16130f;
+  --signal: #ff5a2e;
+  color-scheme: dark;
+}

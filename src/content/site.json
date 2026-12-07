@@ -1,0 +1,67 @@
+[
+  {
+    "id": "main",
+    "name": "Shweta",
+    "title": "Shweta — Developer, Support Engineer & WP Pro",
+    "description": "Developer building fast, content-driven websites. Support engineer, WordPress pro, and happiest when playing with the latest tech.",
+    "roles": [
+      "Developer",
+      "Support Engineer",
+      "WP Pro"
+    ],
+    "email": "hello@example.com",
+    "location": "Working remotely, worldwide",
+    "availability": {
+      "open": true,
+      "label": "Booking new projects"
+    },
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/your-handle"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/your-handle"
+      },
+      {
+        "label": "WordPress.org",
+        "url": "https://profiles.wordpress.org/your-handle"
+      }
+    ],
+    "footerNote": "Built with Astro. Shipped with almost no JavaScript.",
+    "nav": [
+      {
+        "label": "Work",
+        "href": "/work"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "ui": {
+      "skip": "Skip to content",
+      "themeToLight": "Switch to light theme",
+      "themeToDark": "Switch to dark theme",
+      "backToTop": "Back to top",
+      "notFoundTitle": "Lost the thread?",
+      "notFoundBody": "This page doesn't exist, or it moved while I was busy optimising something.",
+      "notFoundCta": "Take me home",
+      "client": "Client",
+      "year": "Year",
+      "role": "Role",
+      "stack": "Stack",
+      "outcome": "Outcome",
+      "visit": "Visit site",
+      "source": "Source",
+      "previous": "Previous",
+      "next": "Next",
+      "allWork": "All work"
+    }
+  }
+]

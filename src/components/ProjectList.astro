@@ -1,0 +1,207 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getSite, pad } from '../lib/content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  /** Heading level for project titles, to keep the outline correct. */
+  level?: 'h2' | 'h3';
+}
+
+const { projects, level: H = 'h3' } = Astro.props;
+const { ui } = await getSite();
+---
+
+<ol class="projects" role="list">
+  {
+    projects.map((p, i) => (
+      <li class="row">
+        <span class="num mono" aria-hidden="true">
+          {pad(i + 1)}
+        </span>
+        <H class="title">
+          <a href={`/work/${p.id}/`}>{p.data.title}</a>
+        </H>
+        <p class="meta mono">
+          <span class="client">{p.data.client}</span>
+          <span class="year">{p.data.year}</span>
+        </p>
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+        <div class="reveal">
+          <div class="reveal-inner">
+            <p class="summary">{p.data.summary}</p>
+            <ul class="stack mono" role="list" aria-label={ui.stack}>
+              {p.data.stack.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .projects {
+    padding: 0;
+    list-style: none;
+    border-top: var(--border);
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5ch 1fr auto 2rem;
+    grid-template-areas:
+      'num title meta arrow'
+      '.   reveal reveal .';
+    align-items: baseline;
+    column-gap: var(--space-m);
+    padding-block: var(--space-m);
+    border-bottom: var(--border);
+    transition: background-color var(--dur) var(--ease-out);
+  }
+
+  .num {
+    grid-area: num;
+    color: var(--signal);
+  }
+
+  .title {
+    grid-area: title;
+    font-size: var(--step-3);
+    line-height: 1;
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+    transition:
+      font-variation-settings var(--dur-slow) var(--ease-out),
+      font-weight var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-spring);
+    transform-origin: left center;
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  /* The title link covers the whole row, so the row is one big target. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .row:has(a:focus-visible) {
+    outline: 3px solid var(--signal);
+    outline-offset: 4px;
+  }
+
+  .meta {
+    grid-area: meta;
+    display: flex;
+    gap: var(--space-m);
+    color: var(--ink-muted);
+  }
+
+  .arrow {
+    grid-area: arrow;
+    justify-self: end;
+    font-size: var(--step-2);
+    line-height: 1;
+    color: var(--signal);
+    transition: transform var(--dur) var(--ease-spring);
+  }
+
+  .reveal {
+    grid-area: reveal;
+    align-self: start;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-slow) var(--ease-out);
+  }
+
+  .reveal-inner {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .summary {
+    padding-top: var(--space-s);
+    max-width: 56ch;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+    font-size: var(--step--2);
+  }
+
+  .stack li {
+    padding: 0.3em 0.75em;
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* Hover / focus: the title "inflates" and the spec sheet unfolds. */
+  .row:hover,
+  .row:focus-within {
+    background: var(--wash);
+  }
+
+  .row:hover .title,
+  .row:focus-within .title {
+    font-weight: 800;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+    transform: skewX(-6deg);
+  }
+
+  .row:hover .arrow,
+  .row:focus-within .arrow {
+    transform: translateX(-0.25em) rotate(-45deg);
+  }
+
+  .row:hover .reveal,
+  .row:focus-within .reveal {
+    grid-template-rows: 1fr;
+  }
+
+  /* Touch screens have no hover, so always show the details. */
+  @media (hover: none) {
+    .reveal {
+      display: block;
+    }
+
+    .reveal-inner {
+      overflow: visible;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 3ch 1fr;
+      grid-template-areas:
+        'num title'
+        '.   meta'
+        '.   reveal';
+      row-gap: var(--space-2xs);
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+</style>
