@@ -46,8 +46,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
-    <meta name="theme-color" content="#ffe58f" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a3027" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffe58f" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -62,7 +61,7 @@ const jsonLd = {
         var d = document.documentElement, t;
         d.classList.remove('no-js');
         try { t = localStorage.getItem('sd-theme'); } catch (e) {}
-        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.theme = t === 'dark' ? 'dark' : 'light'; // Day mode unless the visitor chose night
       })();
     </script>
   </head>
