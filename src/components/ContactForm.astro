@@ -1,0 +1,75 @@
+---
+import { config, person, services } from '../data/site';
+import Icon from './Icon.astro';
+const hasKey = !config.web3formsKey.startsWith('YOUR-');
+const topics = [...services.map((s) => s.title), 'Something else'];
+---
+<form id="contact-form" class="form" data-key={hasKey ? config.web3formsKey : ''} data-email={person.email} novalidate>
+  <h2>Send a message</h2>
+  <fieldset>
+    <legend>What can I help with?</legend>
+    <div class="topics">
+      {topics.map((t, i) => (
+        <label class="topic"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="two">
+    <label>Your name<input name="name" required autocomplete="name" /></label>
+    <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+  </div>
+  <label>Website address (optional)<input name="website" type="text" inputmode="url" placeholder="yourwebsite.com" /></label>
+  <label>Your message<textarea name="message" rows="6" required placeholder="What's happening with your site, or what would you like to build?"></textarea></label>
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+  <button class="btn btn-accent" type="submit">Send message <Icon name="arrow" size={18} /></button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const out = form.querySelector('.status')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = String(fd.get('name') || '').trim(), email = String(fd.get('email') || '').trim(), message = String(fd.get('message') || '').trim();
+    const topic = String(fd.get('topic') || '');
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) { out.textContent = 'Please add your name, a valid email address and a message.'; out.className = 'status err'; return; }
+    const key = form.dataset.key;
+    if (!key) {
+      const body = `${message}\n\nTopic: ${topic}\nWebsite: ${fd.get('website') || '-'}\nFrom: ${name} <${email}>`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(topic + ' enquiry from ' + name)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const btn = form.querySelector('button')!; btn.disabled = true; out.textContent = 'Sending…'; out.className = 'status';
+    try {
+      fd.append('access_key', key); fd.append('subject', `${topic}: new enquiry from ${name}`); fd.append('from_name', 'shwetadanej.com');
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      form.reset(); out.textContent = 'Thank you, your message is on its way. I will get back to you soon.'; out.className = 'status ok';
+    } catch {
+      out.textContent = `Sorry, that did not send. Please email me at ${form.dataset.email}.`; out.className = 'status err';
+    } finally { btn.disabled = false; }
+  });
+</script>
+
+<style>
+  .form { display: grid; gap: 1.1rem; background: var(--surface); border: 2px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow); }
+  h2 { font-size: 1.9rem; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 800; margin-bottom: .6rem; }
+  .topics { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .topic input { position: absolute; opacity: 0; pointer-events: none; }
+  .topic span { display: inline-block; padding: .5rem .95rem; border-radius: 999px; border: 2px solid var(--soft-line); font-weight: 700; font-size: .92rem; cursor: pointer; }
+  .topic input:checked + span { background: var(--c-butter); color: var(--card-ink); border-color: var(--line); }
+  .topic input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: .4rem; font-weight: 800; font-size: .95rem; }
+  input:not([type='radio']):not([type='checkbox']), textarea { width: 100%; padding: .85rem 1rem; border-radius: 14px; border: 2px solid var(--soft-line); background: var(--bg); color: var(--ink); font: 400 1rem 'Nunito Variable', sans-serif; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--line); box-shadow: 3px 3px 0 var(--c-butter); }
+  button { justify-self: start; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .status { margin: 0; min-height: 1.5em; font-weight: 700; }
+  .status.ok { color: var(--leaf); } .status.err { color: var(--accent); }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import { strengths } from '../data/site';
+interface Props { band?: boolean }
+const { band = false } = Astro.props;
+const colors = ['var(--c-butter)', 'var(--c-blush)', 'var(--c-sky)', 'var(--c-lilac)'];
+---
+<section class:list={[{ band }]}>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="hand">What makes me different</span>
+      <h2 class="h2">Four things clients <em>notice</em>.</h2>
+    </div>
+    <div class="grid g4">
+      {strengths.map((s, i) => (
+        <div class="strength reveal" style={`--c:${colors[i]}`}>
+          <span class="num">0{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .strength { background: var(--c); color: var(--card-ink); border: 2px solid var(--line); border-radius: 24px; padding: 1.6rem; box-shadow: var(--shadow); }
+  .num { font-family: 'Gochi Hand', cursive; font-size: 1.4rem; color: #a02b52; }
+  h3 { font-size: 1.35rem; margin: .4rem 0 .6rem; }
+  p { margin: 0; color: #3d5a51; }
+</style>

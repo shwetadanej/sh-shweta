@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Petals from '../components/Petals.astro';
+import SeedPackets from '../components/SeedPackets.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { person, moreServices, process, faq } from '../data/site';
+---
+<Base title={`Services · ${person.name}`} description="New WordPress websites, hacked site repair, speed optimisation, custom plugins and themes, updates and maintenance, and everything AI.">
+  <div class="page-hero">
+    <Petals count={8} />
+    <div class="container">
+      <span class="hand">Services</span>
+      <h1>Everything your website needs to grow.</h1>
+      <p class="lead">From a brand-new build to a site that was hacked last night. Pick one service, or combine them into ongoing care.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <SeedPackets detailed />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hand">Also on the list</span>
+        <h2 class="h2">Smaller jobs, done properly.</h2>
+      </div>
+      <div class="grid g3">
+        {moreServices.map((m) => (
+          <div class="paper reveal"><h3 class="m-title">{m.title}</h3><p class="m-text">{m.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hand">How I work</span>
+        <h2 class="h2">Careful, calm and clear.</h2>
+      </div>
+      <ol class="steps">
+        {process.map((p, i) => (
+          <li class="reveal">
+            <span class="sprout" aria-hidden="true">{i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container faq-wrap">
+      <div class="reveal">
+        <span class="hand">Questions</span>
+        <h2 class="h2">Things people often ask.</h2>
+      </div>
+      <div class="faq reveal">
+        {faq.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .m-title { font-size: 1.4rem; margin-bottom: .5rem; }
+  .m-text { margin: 0; color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+  .steps li { position: relative; padding-top: 1rem; }
+  .sprout { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50% 50% 50% 8px; background: var(--c-sage); color: var(--card-ink); border: 2px solid var(--line); font: 750 1.3rem 'Fraunces Variable', serif; margin-bottom: 1rem; }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; top: calc(1rem + 26px); left: 62px; right: -10px; border-top: 3px dotted var(--leaf); }
+  .steps h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+  .steps p { color: var(--muted); font-size: .98rem; margin: 0; }
+  .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); }
+  .faq details { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; margin-bottom: .8rem; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 3rem 1.1rem 1.3rem; position: relative; font-weight: 800; font-size: 1.08rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font: 700 1.6rem 'Fraunces Variable', serif; color: var(--accent); transition: rotate .2s; }
+  .faq details[open] summary::after { rotate: 45deg; }
+  .faq details p { padding: 0 1.3rem 1.2rem; margin: 0; color: var(--muted); }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } .steps li::after { display: none; } .faq-wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,156 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SeedPackets from '../components/SeedPackets.astro';
+import GardenNote from '../components/GardenNote.astro';
+import Petals from '../components/Petals.astro';
+import AboutStory from '../components/AboutStory.astro';
+import Strengths from '../components/Strengths.astro';
+import Toolshed from '../components/Toolshed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import photo from '../assets/shweta.jpg';
+import { person } from '../data/site';
+import { url } from '../lib/url';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 2);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base>
+  <section class="hero">
+    <Petals butterfly count={14} />
+    <div class="container wrap">
+      <div class="copy">
+        <span class="hand">Hello, I'm Shweta</span>
+        <h1 set:html={person.headline} />
+        <p class="bio">{person.intro}</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href={url('/services/')}>See my services</a>
+          <a class="btn btn-ghost" href={url('/contact/')}>Email me</a>
+        </div>
+        <ul class="roles" aria-label="Roles">
+          {person.roles.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="arch" aria-hidden="true"></div>
+        <Picture src={photo} formats={['webp']} fallbackFormat="jpg" widths={[360, 520, 720]} sizes="(max-width: 900px) 78vw, 420px" alt={`Portrait of ${person.name}`} loading="eager" fetchpriority="high" class="photo" />
+        <svg class="flower f1" width="170" height="230" viewBox="0 0 170 230" aria-hidden="true"><path d="M85 230 C85 170 72 120 44 78" stroke="#4E8B62" stroke-width="6" fill="none"></path><ellipse cx="46" cy="140" rx="34" ry="15" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(-35 46 140)"></ellipse><ellipse cx="112" cy="160" rx="34" ry="14" fill="#6FAE7E" stroke="#24453C" stroke-width="2" transform="rotate(30 112 160)"></ellipse><g stroke="#24453C" stroke-width="2"><circle cx="44" cy="52" r="19" fill="#FFC6D4"></circle><circle cx="24" cy="70" r="18" fill="#FFB0C4"></circle><circle cx="64" cy="70" r="18" fill="#FFB0C4"></circle><circle cx="44" cy="84" r="17" fill="#FFC6D4"></circle></g><circle cx="44" cy="68" r="10" fill="#F2B632" stroke="#24453C" stroke-width="2"></circle></svg>
+        <svg class="flower f2" width="130" height="200" viewBox="0 0 130 200" aria-hidden="true"><path d="M65 200 C65 140 85 100 92 62" stroke="#4E8B62" stroke-width="6" fill="none"></path><ellipse cx="46" cy="140" rx="30" ry="13" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(30 46 140)"></ellipse><g stroke="#24453C" stroke-width="2" fill="#FFFDF7"><ellipse cx="92" cy="30" rx="9" ry="20"></ellipse><ellipse cx="92" cy="30" rx="9" ry="20" transform="rotate(60 92 50)"></ellipse><ellipse cx="92" cy="30" rx="9" ry="20" transform="rotate(120 92 50)"></ellipse><ellipse cx="92" cy="30" rx="9" ry="20" transform="rotate(180 92 50)"></ellipse><ellipse cx="92" cy="30" rx="9" ry="20" transform="rotate(240 92 50)"></ellipse><ellipse cx="92" cy="30" rx="9" ry="20" transform="rotate(300 92 50)"></ellipse></g><circle cx="92" cy="50" r="11" fill="#F2B632" stroke="#24453C" stroke-width="2"></circle></svg>
+        <span class="sticker s1" style="transform: rotate(-7deg)">Care Lead at Seahawk Media</span>
+        <span class="sticker s2" style="transform: rotate(6deg); background: var(--c-blush); color: var(--card-ink)">WordPress since 2017</span>
+        <span class="sticker s3" style="transform: rotate(5deg); background: var(--c-sage); color: var(--card-ink)">500+ sites in my care</span>
+        <span class="sticker s4" style="transform: rotate(-5deg); background: var(--c-sky); color: var(--card-ink)">PageSpeed 60 → 90+</span>
+      </div>
+    </div>
+    <div class="bed" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" class="hill"><path d="M0 64 C240 14 420 94 720 54 C1020 14 1200 96 1440 38 V58 C1200 110 1020 30 720 70 C420 110 240 30 0 80 Z" fill="var(--leaf)" opacity=".55"></path><path d="M0 80 C240 30 420 110 720 70 C1020 30 1200 110 1440 58 V110 H0 Z" fill="var(--bg-2)"></path></svg>
+      <span class="bud" style="left:9%;bottom:34px;--c:#FFB0C4"></span>
+      <span class="bud" style="left:23%;bottom:56px;--c:#FFFDF7"></span>
+      <span class="bud" style="left:41%;bottom:44px;--c:#DDD3FF"></span>
+      <span class="bud" style="left:62%;bottom:40px;--c:#FFB0C4"></span>
+      <span class="bud" style="left:78%;bottom:58px;--c:#FFD2B3"></span>
+      <span class="bud" style="left:92%;bottom:46px;--c:#FFFDF7"></span>
+    </div>
+  </section>
+
+  <AboutStory />
+
+  <section class="seeds">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hand">What I grow</span>
+        <h2 class="h2">Six things I do <em>really well</em>.</h2>
+        <p class="lead">Each one is a service I offer on its own, or as part of a care plan for your website.</p>
+      </div>
+      <SeedPackets />
+    </div>
+  </section>
+
+
+  <Strengths band />
+
+  <section>
+    <div class="container"><GardenNote /></div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hand">My toolshed</span>
+        <h2 class="h2">Platforms and tools I work with.</h2>
+        <p class="lead">Pick a shelf to see what's on it.</p>
+      </div>
+      <div class="reveal"><Toolshed /></div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section id="notes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="hand">Notes from work</span>
+          <h2 class="h2">How AI helps us in IT jobs.</h2>
+        </div>
+        <div class="grid g2">
+          {posts.map((p) => (
+            <a class="paper post reveal" href={url(`/blog/${p.id}/`)}>
+              <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)} · {p.data.readTime}</time>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <span class="read">Read the note →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { position: relative; background: radial-gradient(circle at 78% 18%, var(--hero-2) 0, transparent 38%), var(--hero); padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; overflow: hidden; }
+  .hero > .container { position: relative; z-index: 1; }
+  .bed { position: relative; height: 110px; margin-top: 1rem; z-index: 1; }
+  .hill { display: block; width: 100%; height: 110px; }
+  .bud { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 2px solid #24453c; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 40%, transparent); animation: nod 4s ease-in-out infinite; }
+  .bud::after { content: ''; position: absolute; left: 50%; top: 14px; width: 2px; height: 16px; background: #4e8b62; translate: -50% 0; }
+  .bud:nth-child(even) { animation-delay: -2s; }
+  @keyframes nod { 50% { transform: translateY(-3px) rotate(8deg); } }
+  .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 1; }
+  h1 em { font-style: italic; color: var(--accent); font-weight: 650; }
+  .bio { margin-top: 1.5rem; font-size: 1.2rem; max-width: 54ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .roles { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+  .roles li { padding: .35rem .85rem; border-radius: 999px; border: 2px solid var(--line); font-weight: 800; font-size: .85rem; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+  .visual { position: relative; height: 640px; }
+  .arch { position: absolute; left: 50%; top: 16px; translate: -50% 0; width: min(440px, 92%); height: 570px; border-radius: 220px 220px 32px 32px; background: var(--c-sage); border: 2px solid var(--line); }
+  .visual :global(.photo) { position: absolute; left: 50%; top: 36px; translate: -50% 0; width: min(400px, 84%); height: 530px; object-fit: cover; object-position: 50% 14%; border-radius: 200px 200px 22px 22px; border: 6px solid #fffdf7; }
+  .flower { position: absolute; transform-origin: bottom center; animation: sway 5s ease-in-out infinite; }
+  .f1 { left: -10px; bottom: 0; }
+  .f2 { right: -6px; bottom: 6px; animation-delay: -2.5s; }
+  @keyframes sway { 50% { rotate: 4deg; } }
+  .sticker { position: absolute; }
+  .s1 { top: 22px; left: -8px; background: var(--c-butter); color: var(--card-ink); }
+  .s2 { top: 150px; right: -14px; }
+  .s3 { top: 360px; left: -18px; }
+  .s4 { top: 440px; right: -8px; }
+
+  .post { text-decoration: none; display: flex; flex-direction: column; gap: .6rem; transition: transform .2s; }
+  .post:hover { transform: translate(-2px, -2px); color: inherit; }
+  .post time { font-weight: 800; font-size: .85rem; color: var(--muted); }
+  .post h3 { font-size: 1.6rem; }
+  .post p { color: var(--muted); margin: 0; }
+  .read { margin-top: auto; font-weight: 800; color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    .visual { height: 560px; max-width: 460px; width: 100%; margin-inline: auto; }
+    .arch { height: 500px; } .visual :global(.photo) { height: 460px; }
+    .s1 { left: 0; } .s2 { right: 0; top: 300px; } .s3 { left: 0; top: 370px; } .s4 { right: 0; top: 450px; }
+  }
+</style>

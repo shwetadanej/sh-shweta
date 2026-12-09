@@ -1,0 +1,57 @@
+---
+import { services } from '../data/site';
+import { url } from '../lib/url';
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+const tilts = [-1.2, 0.8, -0.6, 1.2, -0.9, 0.5];
+---
+<div class="packets">
+  {services.map((s, i) => (
+    <article class="packet reveal" style={`--tilt:${tilts[i]}deg;--c:${s.color}`} id={`service-${s.no}`}>
+      <div class="top" aria-hidden="true"></div>
+      <div class="body">
+        <div class="meta">
+          <span class="variety">Variety no. {s.no}</span>
+          <svg class="seed" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="21" fill="var(--c)" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M23 33 V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M23 24 C17 24 14 20 14 16 C19 16 23 19 23 24 Z M23 21 C23 16 27 13 32 13 C32 18 28 21 23 21 Z" fill="#5E9B72" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </div>
+        <h3>{s.title}</h3>
+        <p class="text">{s.text}</p>
+        {detailed && (
+          <ul class="incl">{s.includes.map((x) => <li>{x}</li>)}</ul>
+        )}
+        <p class="grows"><b>Grows into:</b> {s.grows}</p>
+        {!detailed && <a class="more" href={url(`/services/#service-${s.no}`)}>What's included →</a>}
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .packets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.75rem; }
+  .packet { position: relative; background: #fffdf7; color: var(--card-ink); border: 2px solid var(--line); border-radius: 12px 12px 26px 26px; overflow: hidden; box-shadow: var(--shadow); transform: rotate(var(--tilt)); transition: transform .3s; scroll-margin-top: 110px; }
+  .packet.reveal { transform: rotate(var(--tilt)) translateY(18px); }
+  .packet.reveal.in { transform: rotate(var(--tilt)); }
+  .packet:hover { transform: rotate(0deg) translateY(-4px) !important; }
+  .top { height: 22px; background: var(--c); border-bottom: 2px dashed #24453c; }
+  .body { padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; height: calc(100% - 22px); }
+  .meta { display: flex; justify-content: space-between; align-items: center; }
+  .variety { font: 800 .75rem/1 'Nunito Variable', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .seed { color: #24453c; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .seed path:last-child { transform-origin: 23px 26px; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+  .packet:hover .seed { transform: rotate(-10deg) scale(1.08); }
+  .packet:hover .seed path:last-child { transform: scale(1.25) translateY(-2px); }
+  .packet::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(120deg, transparent 35%, rgb(255 255 255 / .55) 50%, transparent 65%); translate: -120% 0; transition: translate .9s ease; }
+  .packet:hover::after { translate: 120% 0; }
+  h3 { font-size: 1.75rem; margin: 1rem 0 .6rem; }
+  .text { color: #3d5a51; }
+  .incl { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: .45rem; }
+  .incl li { padding-left: 1.6rem; position: relative; }
+  .incl li::before { content: ''; position: absolute; left: 0; top: .45em; width: .9rem; height: .9rem; border-radius: 50% 0; background: #8cc08f; border: 1.5px solid #24453c; }
+  .grows { margin: auto 0 0; padding-top: .9rem; border-top: 2px dashed #e3d7bd; font-size: .97rem; }
+  .more { margin-top: .9rem; font-weight: 800; color: #a02b52; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+</style>

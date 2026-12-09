@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Petals from '../../components/Petals.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { url } from '../../lib/url';
+import { person } from '../../data/site';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const colors = ['var(--c-blush)', 'var(--c-sky)', 'var(--c-sage)', 'var(--c-lilac)', 'var(--c-peach)'];
+---
+<Base title={`Blog · ${person.name}`} description="Notes on how AI helps people in IT jobs, from a WordPress tech lead and care lead.">
+  <div class="page-hero">
+    <Petals count={8} />
+    <div class="container">
+      <span class="hand">Blog</span>
+      <h1>How AI helps us in IT jobs.</h1>
+      <p class="lead">Practical notes from nine years of WordPress work and a team that now uses AI every day.</p>
+    </div>
+  </div>
+  <section>
+    <div class="container list">
+      {posts.map((p, i) => (
+        <a class="post reveal" href={url(`/blog/${p.id}/`)} style={`--c:${colors[i % colors.length]}`}>
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)} · {p.data.readTime}</time>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .list { display: grid; gap: 1.5rem; max-width: 900px; }
+  .post { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; padding: 1.75rem; background: var(--surface); border: 2px solid var(--line); border-radius: 26px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .post:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); color: inherit; }
+  .dot { width: 54px; height: 54px; border-radius: 50% 50% 50% 8px; background: var(--c); border: 2px solid var(--line); }
+  time { font-weight: 800; font-size: .88rem; color: var(--muted); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: .4rem 0 .6rem; }
+  p { color: var(--muted); margin: 0; }
+  .tags { display: flex; gap: .4rem; list-style: none; padding: 0; margin: 1rem 0 0; flex-wrap: wrap; }
+  .tags li { padding: .2rem .7rem; border-radius: 999px; background: var(--bg-2); font-size: .82rem; font-weight: 700; }
+  @media (max-width: 560px) { .post { grid-template-columns: 1fr; } }
+</style>

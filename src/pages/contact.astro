@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Petals from '../components/Petals.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { person, links } from '../data/site';
+---
+<Base title={`Contact · ${person.name}`} description={`Email ${person.name} about your WordPress website: new builds, fixes, speed, security, maintenance and AI.`}>
+  <div class="page-hero">
+    <Petals count={8} />
+    <div class="container">
+      <span class="hand">Contact</span>
+      <h1>Tell me about your website.</h1>
+      <p class="lead">Slow, broken, hacked, half-finished or brand new. Send a few lines and I'll reply with honest next steps.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container wrap">
+      <aside class="side reveal">
+        <div class="paper">
+          <h2>Email me directly</h2>
+          <a class="mail" href={`mailto:${person.email}`}><Icon name="mail" size={20} />{person.email}</a>
+        </div>
+        <div class="paper tips">
+          <h2>Helpful to include</h2>
+          <ul>
+            <li>Your website address</li>
+            <li>What is happening, or what you'd like to change</li>
+            <li>When it started, if something broke</li>
+            <li>Where it's hosted, if you know</li>
+          </ul>
+        </div>
+        <div class="paper">
+          <h2>Find me online</h2>
+          <ul class="social">
+            {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener me"><Icon name={l.icon} size={18} />{l.label}</a></li>)}
+          </ul>
+        </div>
+      </aside>
+      <div class="reveal"><ContactForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem; align-items: start; }
+  .side { display: grid; gap: 1.25rem; }
+  .side h2 { font-size: 1.35rem; margin-bottom: .8rem; }
+  .mail { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.1rem; color: var(--accent); word-break: break-all; }
+  .tips ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; color: var(--muted); }
+  .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .social a { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .85rem; border: 2px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+  .social a:hover { background: var(--c-butter); color: var(--card-ink); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>

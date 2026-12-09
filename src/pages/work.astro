@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Petals from '../components/Petals.astro';
+import ProofTags from '../components/ProofTags.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { person, work, openSource } from '../data/site';
+---
+<Base title={`Work · ${person.name}`} description="Case studies in WordPress performance, website care and speed, plus open-source WordPress plugins.">
+  <div class="page-hero">
+    <Petals count={8} />
+    <div class="container">
+      <span class="hand">Work</span>
+      <h1>Proof it grows.</h1>
+      <p class="lead">A look at the kind of problems I solve and what changed afterwards. Client names are kept private.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container"><ProofTags /></div>
+  </section>
+
+  <section class="band">
+    <div class="container cases">
+      {work.map((w, i) => (
+        <article class="case reveal">
+          <header>
+            <span class="chip">{w.tag}</span>
+            <span class="n" aria-hidden="true">Case 0{i + 1}</span>
+          </header>
+          <h2>{w.title}</h2>
+          <div class="cols">
+            <div><h3>The situation</h3><p>{w.context}</p></div>
+            <div><h3>What I did</h3><ul>{w.did.map((d) => <li>{d}</li>)}</ul></div>
+            <div><h3>The result</h3><p>{w.result}</p><p class="tools">{w.tools.map((t) => <span>{t}</span>)}</p></div>
+          </div>
+          {w.metric && (
+            <div class="meter" style={`--from:${w.metric.from}%;--to:${w.metric.to}%`}>
+              <div class="labels"><span>{w.metric.label}</span><span><b class="from">{w.metric.from}</b> → <b class="to">{w.metric.to}</b></span></div>
+              <div class="bar" role="img" aria-label={`${w.metric.label} improved from ${w.metric.from} to ${w.metric.to}`}><i class="b-to"></i><i class="b-from"></i></div>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hand">Open source</span>
+        <h2 class="h2">Plugins I've shared on GitHub.</h2>
+        <p class="lead">Small, focused plugins that show how I write WordPress code.</p>
+      </div>
+      <div class="grid g2">
+        {openSource.map((r) => (
+          <a class="repo reveal" href={r.url} target="_blank" rel="noopener">
+            <Icon name="github" size={24} />
+            <span><strong>{r.name}</strong><span class="desc">{r.text}</span></span>
+            <Icon name="external" size={18} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want results like these?" />
+</Base>
+
+<style>
+  .cases { display: grid; gap: 2rem; }
+  .case { background: var(--surface); border: 2px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow); }
+  .case header { display: flex; justify-content: space-between; align-items: center; }
+  .chip { background: var(--c-butter); color: var(--card-ink); }
+  .n { font-family: 'Gochi Hand', cursive; font-size: 1.3rem; color: var(--accent); }
+  .case h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 1rem 0 1.5rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .cols h3 { font: 800 .8rem 'Nunito Variable', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+  .cols p, .cols li { color: var(--muted); }
+  .cols ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
+  .tools span { padding: .25rem .7rem; border-radius: 999px; background: var(--bg-2); border: 1.5px solid var(--soft-line); font-size: .85rem; font-weight: 700; color: var(--ink); }
+  .meter { margin-top: 2rem; }
+  .labels { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: .5rem; }
+  .from { color: #c26a00; } .to { color: var(--leaf); }
+  .bar { position: relative; height: 16px; border-radius: 99px; background: var(--bg-2); border: 2px solid var(--line); overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; }
+  .b-from { width: var(--from); background: var(--c-peach); border-right: 2px solid var(--line); }
+  .b-to { width: 0; background: var(--c-sage); transition: width 1.4s cubic-bezier(.2,.8,.2,1) .3s; }
+  .reveal.in .b-to { width: var(--to); }
+  .repo { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1.2rem 1.4rem; background: var(--surface); border: 2px solid var(--line); border-radius: 20px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .repo:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); color: inherit; }
+  .repo strong { display: block; font-size: 1.05rem; }
+  .desc { display: block; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 1.25rem; } }
+</style>

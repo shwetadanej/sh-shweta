@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Petals from '../../components/Petals.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { url } from '../../lib/url';
+import { person } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`${post.data.title} · ${person.name}`} description={post.data.description} type="article">
+  <div class="page-hero">
+    <Petals count={8} />
+    <div class="container">
+      <a class="back" href={url('/blog/')}>← All notes</a>
+      <h1 class="title">{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <p class="meta">By {person.name} · <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time> · {post.data.readTime}</p>
+    </div>
+  </div>
+  <section>
+    <article class="container"><div class="prose"><Content /></div></article>
+  </section>
+  <CtaBand title="Need help with your website?" />
+</Base>
+<style>
+  .back { font-weight: 800; text-decoration: none; }
+  .title { margin-top: 1.25rem; max-width: 22ch !important; font-size: clamp(2.2rem, 5vw, 3.8rem) !important; }
+  .meta { margin-top: 1rem; font-weight: 700; }
+</style>

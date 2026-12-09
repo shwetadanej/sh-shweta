@@ -1,0 +1,108 @@
+---
+import { garden } from '../data/site';
+// Cute icons for each plant ↔ website pair, in the same order as garden.parallels.
+const icons = [
+  { bg: 'var(--c-sky)', svg: '<path d="M8 16h18v15a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#9CC8E8" stroke="#24453C" stroke-width="2" stroke-linejoin="round"/><path d="M11 16c0-7 12-7 12 0" fill="none" stroke="#24453C" stroke-width="2"/><path d="M26 22l9-9" stroke="#24453C" stroke-width="2.6" stroke-linecap="round"/><path d="M33 10l5 5" stroke="#24453C" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="20" r="1.6" fill="#5BA4D9"/><circle cx="41" cy="25" r="1.4" fill="#5BA4D9"/><circle cx="37" cy="26" r="1.3" fill="#5BA4D9"/>' },
+  { bg: 'var(--c-lilac)', svg: '<circle cx="13" cy="28" r="5" fill="#FFB0C4" stroke="#24453C" stroke-width="2"/><circle cx="27" cy="28" r="5" fill="#FFB0C4" stroke="#24453C" stroke-width="2"/><path d="M16 24L31 6M24 24L9 6" stroke="#24453C" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="15.5" r="1.6" fill="#24453C"/>' },
+  { bg: 'var(--c-blush)', svg: '<ellipse cx="22" cy="23" rx="11" ry="10" fill="#E0505F" stroke="#24453C" stroke-width="2"/><path d="M22 13v20" stroke="#24453C" stroke-width="2"/><circle cx="22" cy="12" r="5" fill="#24453C"/><circle cx="17" cy="20" r="2" fill="#24453C"/><circle cx="27" cy="20" r="2" fill="#24453C"/><circle cx="16.5" cy="27" r="1.8" fill="#24453C"/><circle cx="27.5" cy="27" r="1.8" fill="#24453C"/><path d="M19 8l-3-3M25 8l3-3" stroke="#24453C" stroke-width="1.6" stroke-linecap="round"/>' },
+  { bg: 'var(--c-butter)', svg: '<circle cx="22" cy="20" r="8" fill="#F2B632" stroke="#24453C" stroke-width="2"/><g stroke="#24453C" stroke-width="2.2" stroke-linecap="round"><path d="M22 4v4M22 32v4M6 20h4M34 20h4M10.7 8.7l2.8 2.8M30.5 28.5l2.8 2.8M10.7 31.3l2.8-2.8M30.5 11.5l2.8-2.8"/></g><path d="M18.5 21.5c1.5 2 5.5 2 7 0" fill="none" stroke="#24453C" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="18" r="1.2" fill="#24453C"/><circle cx="25" cy="18" r="1.2" fill="#24453C"/>' },
+];
+---
+<div class="note reveal">
+  <div class="copy">
+    <span class="hand">from my balcony</span>
+    <h2 class="h2">{garden.title}</h2>
+    <p>{garden.text}</p>
+
+    <svg class="balcony" viewBox="0 0 420 170" role="img" aria-label="Illustration of potted plants on a balcony railing">
+      <!-- railing -->
+      <g stroke="#24453C" stroke-width="2.5" stroke-linecap="round">
+        <path d="M6 150H414" />
+        <path d="M6 164H414" />
+        <path d="M30 150v14M90 150v14M150 150v14M210 150v14M270 150v14M330 150v14M390 150v14" />
+      </g>
+      <!-- pot 1: tall leafy plant -->
+      <g class="sway s1">
+        <path d="M70 112 C70 80 60 60 48 40" stroke="#4E8B62" stroke-width="3" fill="none" />
+        <ellipse cx="52" cy="58" rx="16" ry="7" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(-40 52 58)" />
+        <ellipse cx="82" cy="72" rx="16" ry="7" fill="#6FAE7E" stroke="#24453C" stroke-width="2" transform="rotate(30 82 72)" />
+        <ellipse cx="56" cy="90" rx="15" ry="6.5" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(-25 56 90)" />
+        <ellipse cx="46" cy="34" rx="12" ry="6" fill="#6FAE7E" stroke="#24453C" stroke-width="2" transform="rotate(-70 46 34)" />
+      </g>
+      <path d="M50 112h40l-5 38H55z" fill="#F4A58A" stroke="#24453C" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M47 112h46" stroke="#24453C" stroke-width="2.5" stroke-linecap="round" />
+      <!-- pot 2: pink flowers -->
+      <g class="sway s2">
+        <path d="M160 118V82M160 100l-16-14M160 96l15-18" stroke="#4E8B62" stroke-width="3" fill="none" stroke-linecap="round" />
+        <g stroke="#24453C" stroke-width="2"><circle cx="160" cy="74" r="9" fill="#FFB0C4" /><circle cx="142" cy="82" r="8" fill="#FFC6D4" /><circle cx="177" cy="74" r="8" fill="#FFC6D4" /></g>
+        <circle cx="160" cy="74" r="3.5" fill="#F2B632" /><circle cx="142" cy="82" r="3" fill="#F2B632" /><circle cx="177" cy="74" r="3" fill="#F2B632" />
+      </g>
+      <rect x="138" y="118" width="44" height="32" rx="6" fill="#C9E4F6" stroke="#24453C" stroke-width="2.5" />
+      <path d="M144 130h32" stroke="#24453C" stroke-width="1.6" stroke-dasharray="3 4" />
+      <!-- pot 3: succulent -->
+      <g stroke="#24453C" stroke-width="2">
+        <path d="M232 128 C226 112 234 104 240 98 C246 104 254 112 248 128 Z" fill="#9FD3A8" />
+        <path d="M232 128 C220 122 214 112 216 104 C226 106 234 114 236 126 Z" fill="#8CC08F" />
+        <path d="M248 128 C260 122 266 112 264 104 C254 106 246 114 244 126 Z" fill="#8CC08F" />
+      </g>
+      <path d="M220 128h40l-4 22h-32z" fill="#DDD3FF" stroke="#24453C" stroke-width="2.5" stroke-linejoin="round" />
+      <!-- pot 4: daisy + watering can -->
+      <g class="sway s3">
+        <path d="M318 120V76" stroke="#4E8B62" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="306" cy="100" rx="12" ry="5" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(-30 306 100)" />
+        <g fill="#FFFDF7" stroke="#24453C" stroke-width="1.8">
+          <ellipse cx="318" cy="62" rx="5" ry="10" /><ellipse cx="318" cy="62" rx="5" ry="10" transform="rotate(60 318 72)" /><ellipse cx="318" cy="62" rx="5" ry="10" transform="rotate(120 318 72)" />
+          <ellipse cx="318" cy="62" rx="5" ry="10" transform="rotate(180 318 72)" /><ellipse cx="318" cy="62" rx="5" ry="10" transform="rotate(240 318 72)" /><ellipse cx="318" cy="62" rx="5" ry="10" transform="rotate(300 318 72)" />
+        </g>
+        <circle cx="318" cy="72" r="5.5" fill="#F2B632" stroke="#24453C" stroke-width="1.8" />
+      </g>
+      <path d="M300 120h36l-4 30h-28z" fill="#FFE58F" stroke="#24453C" stroke-width="2.5" stroke-linejoin="round" />
+      <g transform="translate(356 108)">
+        <path d="M4 14h28l-3 28H7z" fill="#9CC8E8" stroke="#24453C" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M8 14c0-8 6-12 12-12s12 4 12 12" fill="none" stroke="#24453C" stroke-width="2.5" />
+        <path d="M4 22l-14-12" stroke="#24453C" stroke-width="3" stroke-linecap="round" />
+        <circle class="drop d1" cx="-14" cy="14" r="2" fill="#5BA4D9" />
+        <circle class="drop d2" cx="-18" cy="10" r="1.6" fill="#5BA4D9" />
+      </g>
+      <!-- little heart -->
+      <path class="heart" d="M200 40c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#FFB0C4" stroke="#24453C" stroke-width="2" />
+    </svg>
+  </div>
+
+  <ul class="pairs">
+    {garden.parallels.map((p, i) => (
+      <li>
+        <span class="ico" style={`background:${icons[i]?.bg}`} aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 44 40" set:html={icons[i]?.svg ?? ''} />
+        </span>
+        <span class="plant">{p.plant}</span>
+        <span class="site">{p.site}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .note { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2.5rem; align-items: center; background: var(--c-sage); color: var(--card-ink); border: 2px solid var(--line); border-radius: 32px; padding: clamp(1.75rem, 4vw, 3rem); box-shadow: var(--shadow); overflow: hidden; }
+  .note .hand { color: #a02b52; }
+  .copy p { font-size: 1.12rem; margin: 0; }
+  .balcony { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 1.75rem; }
+  .sway { transform-box: fill-box; transform-origin: bottom center; animation: sway 5s ease-in-out infinite; }
+  .s2 { animation-delay: -1.7s; animation-duration: 6s; }
+  .s3 { animation-delay: -3.2s; }
+  @keyframes sway { 50% { transform: rotate(3.5deg); } }
+  .drop { animation: drip 1.8s ease-in infinite; }
+  .d2 { animation-delay: -.9s; }
+  @keyframes drip { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-6px, 22px); } }
+  .heart { transform-box: fill-box; transform-origin: center; animation: beat 2.4s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+
+  .pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .pairs li { display: grid; grid-template-columns: auto 7.5rem 1fr; align-items: center; gap: 1rem; background: #fffdf7; border: 2px solid #24453c; border-radius: 20px; padding: .75rem 1.1rem .75rem .75rem; transition: transform .25s; }
+  .pairs li:hover { transform: translateX(6px) rotate(-.5deg); }
+  .pairs li:hover .ico { transform: rotate(-10deg) scale(1.08); }
+  .ico { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; border: 2px solid #24453c; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .plant { font: 750 1.2rem 'Fraunces Variable', serif; font-variation-settings: 'SOFT' 100; }
+  .site { font-weight: 700; text-wrap: balance; }
+  @media (max-width: 520px) { .pairs li { grid-template-columns: auto 1fr; } .site { grid-column: 2; } .plant { grid-column: 2; } .ico { grid-row: span 2; } }
+</style>

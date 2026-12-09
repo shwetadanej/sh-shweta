@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { links, person, nav } from '../data/site';
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 0 420 90 720 45 C1020 0 1200 80 1440 35 L1440 90 L0 90 Z" fill="var(--c-sage)"></path></svg>
+  <div class="inner">
+    <div class="container cols">
+      <div>
+        <Logo />
+        <p class="about">{person.roles.join(' · ')} at {person.company}. Based in {person.location}.</p>
+        <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+      </div>
+      <nav aria-label="Footer">
+        <ul>{nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}</ul>
+      </nav>
+      <ul class="social">
+        {links.map((l) => (
+          <li><a href={l.url} target="_blank" rel="noopener me" aria-label={l.label} title={l.label}><Icon name={l.icon} size={20} /></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="container fine">
+      <span>© {year} {person.name}</span>
+      <span>Grown with care on a balcony in India · Built with Astro &amp; Claude Code</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { margin-top: 2rem; color: var(--card-ink); }
+  .wave { display: block; width: 100%; height: 90px; }
+  .inner { background: var(--c-sage); padding: 1.5rem 0 2rem; }
+  .cols { display: flex; justify-content: space-between; gap: 2.5rem; flex-wrap: wrap; }
+  .about { margin: 1rem 0 .5rem; max-width: 40ch; }
+  .mail { font-weight: 800; }
+  .footer :global(.tag) { color: #3f5a51; }
+  .footer :global(.name em) { color: #a02b52; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); gap: .4rem 2rem; }
+  nav a { text-decoration: none; font-weight: 700; }
+  .social { display: flex; gap: .5rem; list-style: none; padding: 0; margin: 0; align-self: flex-start; }
+  .social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--card-ink); background: #fffdf7; }
+  .social a:hover { background: var(--c-butter); color: var(--card-ink); }
+  .fine { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px dashed rgb(36 69 60 / .3); font-size: .9rem; }
+  a:hover { color: #a02b52; }
+</style>

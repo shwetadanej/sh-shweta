@@ -1,0 +1,61 @@
+---
+import { tools } from '../data/site';
+const groups = Object.entries(tools);
+const colors = ['var(--c-butter)', 'var(--c-blush)', 'var(--c-sage)', 'var(--c-sky)', 'var(--c-lilac)', 'var(--c-peach)'];
+const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+<div class="shed">
+  <div class="tabs" role="tablist" aria-label="Tool categories">
+    {groups.map(([name], i) => (
+      <button role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        {name}<span class="count">{tools[name].items.length}</span>
+      </button>
+    ))}
+  </div>
+  {groups.map(([name, g], i) => (
+    <div class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+      <p class="intro">{g.intro}</p>
+      <ul class="tiles">
+        {g.items.map((t, j) => (
+          <li><span class="mono" style={`background:${colors[j % colors.length]}`} aria-hidden="true">{initials(t)}</span>{t}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.shed').forEach((shed) => {
+    const tabs = [...shed.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (t: HTMLButtonElement) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        (shed.querySelector('#' + x.getAttribute('aria-controls')) as HTMLElement).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+  });
+</script>
+
+<style>
+  .shed { background: var(--surface); border: 2px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; background: var(--bg-2); border-bottom: 2px solid var(--line); }
+  [role='tab'] { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: .5rem 1.1rem; border-radius: 999px; border: 2px solid transparent; background: transparent; color: var(--ink); font: 800 1rem 'Nunito Variable', sans-serif; cursor: pointer; }
+  [role='tab']:hover { border-color: var(--line); }
+  [role='tab'][aria-selected='true'] { background: var(--c-butter); color: var(--card-ink); border-color: var(--line); box-shadow: 3px 3px 0 var(--line); }
+  .count { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 .35rem; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .78rem; border: 1.5px solid var(--line); }
+  [aria-selected='true'] .count { background: #fffdf7; color: var(--card-ink); }
+  .panel { padding: 1.75rem; }
+  .intro { color: var(--muted); margin-bottom: 1.25rem; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+  .tiles li { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border: 2px solid var(--soft-line); border-radius: 16px; font-weight: 700; background: var(--bg); transition: border-color .2s, transform .2s; }
+  .tiles li:hover { border-color: var(--line); transform: translateY(-2px); }
+  .mono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 2px solid #24453c; color: #24453c; font: 800 .85rem 'Nunito Variable', sans-serif; }
+</style>

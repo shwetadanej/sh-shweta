@@ -1,0 +1,84 @@
+---
+// Soft background life for the yellow sections:
+// drifting petals by day, glowing fireflies at night, and one butterfly.
+interface Props { butterfly?: boolean; count?: number }
+const { butterfly = false, count = 12 } = Astro.props;
+const colors = ['#FFC6D4', '#FFB0C4', '#FFFDF7', '#FFD2B3', '#DDD3FF'];
+// Fixed pseudo-random values so every build looks the same.
+const r = (i: number, s: number) => ((Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1 + 1) % 1;
+const petals = Array.from({ length: count }, (_, i) => ({
+  left: Math.round(r(i, 1) * 100),
+  delay: -(r(i, 2) * 18).toFixed(1),
+  dur: (14 + r(i, 3) * 10).toFixed(1),
+  size: Math.round(10 + r(i, 4) * 10),
+  color: colors[i % colors.length],
+  drift: Math.round(40 + r(i, 5) * 80) * (i % 2 ? 1 : -1),
+}));
+const flies = Array.from({ length: Math.round(count * 1.2) }, (_, i) => ({
+  left: Math.round(r(i, 6) * 100),
+  top: Math.round(10 + r(i, 7) * 80),
+  delay: -(r(i, 8) * 6).toFixed(1),
+  dur: (5 + r(i, 9) * 5).toFixed(1),
+}));
+---
+<div class="life" aria-hidden="true">
+  {petals.map((p) => (
+    <span class="petal" style={`left:${p.left}%;--d:${p.delay}s;--t:${p.dur}s;--s:${p.size}px;--c:${p.color};--x:${p.drift}px`}></span>
+  ))}
+  {flies.map((f) => (
+    <span class="fly" style={`left:${f.left}%;top:${f.top}%;--d:${f.delay}s;--t:${f.dur}s`}></span>
+  ))}
+  {butterfly && (
+    <div class="bfly-path">
+      <svg class="bfly" width="44" height="36" viewBox="0 0 44 36">
+        <g class="wing l"><path d="M22 18 C14 2 2 2 4 12 C5 18 14 20 22 18 Z" fill="#FFB0C4" stroke="#24453C" stroke-width="1.5"></path><path d="M22 19 C14 22 6 30 12 33 C17 35 21 26 22 19 Z" fill="#DDD3FF" stroke="#24453C" stroke-width="1.5"></path></g>
+        <g class="wing r"><path d="M22 18 C30 2 42 2 40 12 C39 18 30 20 22 18 Z" fill="#FFB0C4" stroke="#24453C" stroke-width="1.5"></path><path d="M22 19 C30 22 38 30 32 33 C27 35 23 26 22 19 Z" fill="#DDD3FF" stroke="#24453C" stroke-width="1.5"></path></g>
+        <path d="M22 10 V28" stroke="#24453C" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+    </div>
+  )}
+</div>
+
+<style>
+  .life { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .petal {
+    position: absolute; top: -30px; width: var(--s); height: calc(var(--s) * 0.75);
+    background: var(--c); border-radius: 80% 0 80% 0; opacity: 0.85;
+    box-shadow: inset 0 0 0 1px rgb(36 69 60 / 0.15);
+    animation: fall var(--t) linear var(--d) infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.85; }
+    50% { transform: translate(var(--x), 50vh) rotate(200deg); }
+    92% { opacity: 0.7; }
+    100% { transform: translate(calc(var(--x) * -0.4), 105vh) rotate(400deg); opacity: 0; }
+  }
+  .fly { display: none; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff3a8; box-shadow: 0 0 10px 4px rgb(255 230 120 / 0.55); animation: glow var(--t) ease-in-out var(--d) infinite; }
+  @keyframes glow {
+    0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+    30% { opacity: 1; }
+    50% { transform: translate(18px, -22px); opacity: 0.8; }
+    75% { transform: translate(-10px, -8px); opacity: 0.3; }
+  }
+  :global([data-theme='dark']) .petal { display: none; }
+  :global([data-theme='dark']) .fly { display: block; }
+
+  .bfly-path { position: absolute; left: 0; top: 0; animation: flight 26s ease-in-out infinite; }
+  .bfly { animation: bob 1.8s ease-in-out infinite; }
+  .wing { transform-box: fill-box; animation: flap .35s ease-in-out infinite alternate; }
+  .wing.l { transform-origin: right center; }
+  .wing.r { transform-origin: left center; }
+  @keyframes flap { to { transform: scaleX(0.35); } }
+  @keyframes bob { 50% { translate: 0 -8px; } }
+  @keyframes flight {
+    0% { transform: translate(6vw, 380px) rotate(8deg); }
+    25% { transform: translate(28vw, 90px) rotate(-6deg); }
+    50% { transform: translate(50vw, 260px) rotate(10deg); }
+    75% { transform: translate(80vw, 60px) rotate(-8deg); }
+    100% { transform: translate(6vw, 380px) rotate(8deg); }
+  }
+  :global([data-theme='dark']) .bfly-path { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .life { display: none; } }
+</style>

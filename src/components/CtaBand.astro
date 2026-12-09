@@ -1,0 +1,33 @@
+---
+import { person } from '../data/site';
+import { url } from '../lib/url';
+interface Props { title?: string; text?: string }
+const { title = 'Does your website need some care?', text = 'Tell me what is happening with your site, and I will tell you honestly what it needs.' } = Astro.props;
+---
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta reveal">
+      <svg class="sprig" width="120" height="150" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 150 C60 110 55 80 40 50" stroke="#24453C" stroke-width="4" fill="none"></path><ellipse cx="38" cy="98" rx="24" ry="11" fill="#8CC08F" stroke="#24453C" stroke-width="2" transform="rotate(-30 38 98)"></ellipse><ellipse cx="80" cy="112" rx="24" ry="11" fill="#6FAE7E" stroke="#24453C" stroke-width="2" transform="rotate(25 80 112)"></ellipse><circle cx="40" cy="40" r="16" fill="#FFC6D4" stroke="#24453C" stroke-width="2"></circle><circle cx="40" cy="40" r="6" fill="#F2B632"></circle></svg>
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('/contact/')}>Send a message</a>
+        <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap { padding-block: clamp(3rem, 6vw, 5rem); }
+  .cta { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; background: var(--c-butter); color: var(--card-ink); border: 2px solid var(--line); border-radius: 36px; padding: clamp(2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.5rem) clamp(2rem, 9vw, 9rem); box-shadow: var(--shadow); overflow: hidden; }
+  .sprig { position: absolute; left: 1.25rem; bottom: -10px; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: .6rem; }
+  p { margin: 0; font-size: 1.12rem; max-width: 52ch; }
+  .actions { display: grid; gap: .8rem; justify-items: start; }
+  .btn-primary { background: #24453c; color: #fff8ec; border-color: #24453c; }
+  .mail { font-weight: 800; color: #24453c; }
+  @media (max-width: 820px) { .cta { grid-template-columns: 1fr; padding-left: clamp(2rem, 5vw, 3.5rem); } .sprig { display: none; } }
+</style>

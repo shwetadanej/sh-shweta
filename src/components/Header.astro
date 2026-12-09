@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { nav, person } from '../data/site';
+import { url } from '../lib/url';
+const here = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href={url('/')} class="home" aria-label={`${person.name}, home`}><Logo /></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        {nav.map((n) => <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch between day and night garden">
+        <span class="sun"><Icon name="sun" size={20} /></span>
+        <span class="moon"><Icon name="moon" size={20} /></span>
+      </button>
+      <a class="btn btn-accent cta" href={url('/contact/')}>Email me</a>
+      <details class="mobile">
+        <summary class="icon-btn" aria-label="Menu"><Icon name="menu" size={22} /></summary>
+        <ul>{nav.map((n) => <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')!.addEventListener('click', () => {
+    const d = document.documentElement;
+    const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    d.dataset.theme = next;
+    try { localStorage.setItem('sd-theme', next); } catch {}
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 2px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 78px; }
+  .home { text-decoration: none; color: var(--ink); }
+  nav { margin-left: auto; }
+  .links { display: flex; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+  .links a { display: block; padding: .5rem .9rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .98rem; }
+  .links a:hover { background: var(--bg-2); color: var(--ink); }
+  .links a[aria-current='page'] { background: var(--c-butter); color: var(--card-ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .actions { display: flex; align-items: center; gap: .6rem; }
+  .icon-btn { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; list-style: none; }
+  .icon-btn::-webkit-details-marker { display: none; }
+  .icon-btn:hover { color: var(--accent); }
+  :global([data-theme='dark']) .sun, :global([data-theme='light']) .moon { display: none; }
+  .cta { min-height: 46px; padding: .6rem 1.2rem; }
+  .mobile { display: none; position: relative; }
+  .mobile ul { position: absolute; right: 0; top: 56px; list-style: none; margin: 0; padding: .5rem; min-width: 210px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  .mobile a { display: block; padding: .7rem .9rem; border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .mobile a[aria-current='page'] { background: var(--c-butter); color: var(--card-ink); }
+  @media (max-width: 1020px) { nav { display: none; } .actions { margin-left: auto; } .mobile { display: block; } }
+  @media (max-width: 480px) { .cta { display: none; } }
+</style>
