@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Update this domain alongside `site` in astro.config.mjs
-Sitemap: https://example.com/sitemap-index.xml
